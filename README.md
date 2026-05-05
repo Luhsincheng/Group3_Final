@@ -2,7 +2,7 @@
 
 本專案使用多種機器學習模型（Linear Regression、Random Forest、XGBoost）預測台北市 Youbike 各站點的借閱量。結合時間特徵、氣候數據與站點周邊靜態地理資訊，並提供批次實驗、殘差分析與模型儲存功能，方便比較與部署。
 
-## 📂 專案結構
+## 專案結構
 
 ```text
 .
@@ -23,7 +23,7 @@
     └── xgboost_model.joblib
 ```
 
-## 🧰 如何安裝環境
+## 如何安裝環境
 
 建議使用 Conda 或 venv。以下以 pip 為例（Windows PowerShell）：
 
@@ -41,7 +41,7 @@ conda create -n ubike python=3.10 -y; conda activate ubike
 pip install pandas numpy seaborn matplotlib scikit-learn xgboost joblib
 ```
 
-## 🚀 如何執行
+## 如何執行
 
 ### 1. 執行單次訓練並儲存模型 (main)
 使用完整資料的預處理（數值補中位數+標準化、類別補眾數+OneHot），訓練 Linear/RandomForest/XGBoost 並儲存模型：
@@ -79,7 +79,7 @@ python rf_residual_analysis.py
 - 若 `model/rf_model.joblib` 存在則載入；否則會重新訓練並儲存。
 - `residuals_by_hour.png` 使用紅藍漸層（`RdBu`）。
 
-## 🔁 如何重現結果
+## 如何重現結果
 
 1. 安裝環境並啟用虛擬環境（見上方「如何安裝環境」）。
 2. 確保 `FINAL_MODEL_DATA_WITH_FEATURES.csv` 位於專案根目錄，且包含必要欄位（如 `hour`, `weekday`, `is_weekend`, `is_peak`, `rent_count_lag_3`, `rent_count_lag_24` 等）。
@@ -103,7 +103,7 @@ python rf_residual_analysis.py
 - 若缺少套件，請重新執行安裝指令。
 - 批次實驗會以 3 月為測試集，其餘為訓練集；確保資料時間欄位 `rent_time` 可正確解析。
 
-## 📊 實驗設計重點
+## 實驗設計重點
 
 1.  **資料切割 (Data Splitting)**：
     *   採用 **Time-based Split** 而非 Random Split。
